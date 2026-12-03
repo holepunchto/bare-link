@@ -13,7 +13,7 @@ test('scoped addon, darwin-arm64', async (t) => {
     out,
     hosts: ['darwin-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -34,7 +34,7 @@ test('scoped addon, ios-arm64', async (t) => {
     out,
     hosts: ['ios-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -53,9 +53,10 @@ test('scoped addon, darwin-arm64 + ios-arm64', async (t) => {
 
   for await (const resource of await link(path.join(fixtures, 'scoped-addon', 'index.js'), {
     out,
-    hosts: ['darwin-arm64', 'ios-arm64']
+    hosts: ['darwin-arm64', 'ios-arm64'],
+    xcframework: true
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -72,7 +73,7 @@ test('scoped addon, android-arm64', async (t) => {
     out,
     hosts: ['android-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(result, paths(['arm64-v8a/libbare__addon.1.2.3.so']))
@@ -86,7 +87,7 @@ test('scoped addon, linux-arm64', async (t) => {
     out,
     hosts: ['linux-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(result, paths(['lib/libbare__addon.1.2.3.so']))
@@ -100,7 +101,7 @@ test('scoped addon, win32-arm64', async (t) => {
     out,
     hosts: ['win32-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(result, paths(['bare__addon-1.2.3.dll']))

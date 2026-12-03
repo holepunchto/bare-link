@@ -14,7 +14,7 @@ test('runtime dependency, darwin-arm64', async (t) => {
     out,
     hosts: ['darwin-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -42,7 +42,7 @@ test('runtime dependency, darwin-x64', async (t) => {
     out,
     hosts: ['darwin-x64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -70,7 +70,7 @@ test('runtime dependency, ios-arm64', async (t) => {
     out,
     hosts: ['ios-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -92,7 +92,7 @@ test('runtime dependency, android-arm64', async (t) => {
     out,
     hosts: ['android-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(result, paths(['arm64-v8a/libfoo.so', 'arm64-v8a/libaddon.1.2.3.so']))
@@ -106,7 +106,7 @@ test('runtime dependency, linux-arm64', async (t) => {
     out,
     hosts: ['linux-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(result, paths(['lib/libfoo.so', 'lib/libaddon.1.2.3.so']))
@@ -124,7 +124,7 @@ test('runtime dependency, linux-x64', async (t) => {
     out,
     hosts: ['linux-x64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(result, paths(['lib/libfoo.so', 'lib/libaddon.1.2.3.so']))
@@ -142,7 +142,7 @@ test('runtime dependency, win32-arm64', async (t) => {
     out,
     hosts: ['win32-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(result, paths(['foo.dll', 'addon-1.2.3.dll']))
@@ -160,7 +160,7 @@ test('runtime dependency, win32-x64', async (t) => {
     out,
     hosts: ['win32-x64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(result, paths(['foo.dll', 'addon-1.2.3.dll']))

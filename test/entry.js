@@ -18,7 +18,7 @@ test('entry outside a package', async (t) => {
   const result = []
 
   for await (const resource of link(entry, { out, hosts: ['darwin-arm64'] })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -45,7 +45,7 @@ test('addon that is not loaded', async (t) => {
   const result = []
 
   for await (const resource of link(entry, { out, hosts: ['darwin-arm64'] })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -70,7 +70,7 @@ test('several entries', async (t) => {
     ],
     { out, hosts: ['darwin-arm64'] }
   )) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -101,7 +101,7 @@ test('addon dependency that is only linked natively', async (t) => {
   const result = []
 
   for await (const resource of link(entry, { out, hosts: ['darwin-arm64'] })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -141,7 +141,7 @@ test('addon dependency that is not linked natively', async (t) => {
   const result = []
 
   for await (const resource of link(entry, { out, hosts: ['darwin-arm64'] })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -192,7 +192,7 @@ test('several copies of an addon', async (t) => {
   const result = []
 
   for await (const resource of link(entry, { out, hosts: ['darwin-arm64'] })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -246,7 +246,7 @@ test('addon that is not found, deferred', async (t) => {
     hosts: ['darwin-arm64'],
     deferUnresolved: true
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(result, [])

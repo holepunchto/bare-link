@@ -3,50 +3,47 @@ const process = require('process')
 const { command, arg, flag, summary } = require('paparam')
 const pkg = require('./package')
 const link = require('.')
+const { overridable, platforms } = require('./lib/platform-options')
+
+const options = [
+  ['hosts', flag('--host <host>', 'The host to target (default: the current host)').multiple()],
+  ['out', flag('--out|-o <dir>', 'The output directory')],
+  ['xcframework', flag('--xcframework', 'Link Apple hosts into one XCFramework')],
+  ['defer', flag('--defer <specifier>', 'A module specifier to defer resolution of').multiple()],
+  ['deferUnresolved', flag('--defer-unresolved', 'Skip imports that cannot be resolved')],
+  ...overridable.map(([option, spec, description]) => [option, flag(spec, description)])
+]
+
+const platformOptions = Object.entries(platforms).map(([platform, list]) => [
+  platform,
+  list.map(([option, spec, description]) => [
+    option,
+    flag(spec.replace('--', `--${platform}-`), description)
+  ])
+])
 
 const cmd = command(
   pkg.name,
   summary(pkg.description),
   arg('<entry>', 'The entry point of the module graph to link the addons of'),
   flag('--version|-v', 'Print the current version'),
-  flag('--host <host>', 'The host to target').multiple(),
-  flag('--out|-o <dir>', 'The output directory'),
-  flag('--preset <name>', 'Apply an option preset'),
-  flag('--always-multi-host', 'Link into the layout for several hosts even for one'),
-  flag('--sign', 'Sign the library'),
-  flag('--identity <id>', 'The macOS signing identity'),
-  flag('--keychain <name>', 'The macOS signing keychain'),
-  flag('--subject-name <name>', 'The Windows signing subject friendly name'),
-  flag('--thumbprint <sha1>', 'The Windows signing subject thumbprint'),
+  ...options.map(([, f]) => f),
+  ...platformOptions.flatMap(([, list]) => list.map(([, f]) => f)),
   async (cmd) => {
     const { entry } = cmd.args
-    const {
-      version,
-      host: hosts = [`${process.platform}-${process.arch}`],
-      out,
-      preset,
-      alwaysMultiHost,
-      sign,
-      identity,
-      keychain,
-      subjectName,
-      thumbprint
-    } = cmd.flags
 
-    if (version) return console.log(`v${pkg.version}`)
+    if (cmd.flags.version) return console.log(`v${pkg.version}`)
+
+    const opts = given(cmd, options)
+
+    for (const [platform, list] of platformOptions) {
+      const flags = given(cmd, list)
+
+      if (Object.keys(flags).length > 0) opts[platform] = flags
+    }
 
     try {
-      for await (const _ of link(entry, {
-        hosts,
-        out,
-        preset,
-        alwaysMultiHost,
-        sign,
-        identity,
-        keychain,
-        subjectName,
-        thumbprint
-      })) {
+      for await (const _ of link(entry, opts)) {
         //
       }
     } catch (err) {
@@ -55,5 +52,16 @@ const cmd = command(
     }
   }
 )
+
+// Only the flags that were passed, so that the rest keep their defaults.
+function given(cmd, list) {
+  const result = {}
+
+  for (const [option, f] of list) {
+    if (f.name in cmd.indices.flags) result[option] = cmd.flags[f.name]
+  }
+
+  return result
+}
 
 cmd.parse()

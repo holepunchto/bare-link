@@ -16,7 +16,7 @@ test('privacy manifest, darwin-arm64 + darwin-x64', async (t) => {
     out,
     hosts: ['darwin-arm64', 'darwin-x64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -45,7 +45,7 @@ test('privacy manifest, ios-arm64', async (t) => {
     out,
     hosts: ['ios-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -66,7 +66,8 @@ test('privacy manifest, ios-arm64 + ios-arm64-simulator + ios-x64-simulator', as
 
   for await (const _ of await link(path.join(fixtures, 'privacy-manifest', 'index.js'), {
     out,
-    hosts: ['ios-arm64', 'ios-arm64-simulator', 'ios-x64-simulator']
+    hosts: ['ios-arm64', 'ios-arm64-simulator', 'ios-x64-simulator'],
+    xcframework: true
   })) {
     //
   }
