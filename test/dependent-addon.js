@@ -19,7 +19,7 @@ test('dependent addon, darwin-arm64', async (t) => {
     out,
     hosts: ['darwin-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -52,7 +52,7 @@ test('dependent addon, darwin-x64', async (t) => {
     out,
     hosts: ['darwin-x64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -85,7 +85,7 @@ test('dependent addon, ios-arm64', async (t) => {
     out,
     hosts: ['ios-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
@@ -107,13 +107,14 @@ test('dependent addon, darwin-arm64 + ios-arm64', async (t) => {
 
   for await (const resource of await link(path.join(fixtures, 'dependent-addon/b', 'index.js'), {
     out,
-    hosts: ['darwin-arm64', 'ios-arm64']
+    hosts: ['darwin-arm64', 'ios-arm64'],
+    xcframework: true
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(
-    result.slice(6, 8).concat(result.slice(-2)),
+    result,
     paths([
       'a.1.2.3.xcframework/Info.plist',
       'a.1.2.3.xcframework',
@@ -131,7 +132,7 @@ test('dependent addon, android-arm64', async (t) => {
     out,
     hosts: ['android-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(result, paths(['arm64-v8a/liba.1.2.3.so', 'arm64-v8a/libb.1.2.3.so']))
@@ -145,7 +146,7 @@ test('dependent addon, linux-arm64', async (t) => {
     out,
     hosts: ['linux-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(result, paths(['lib/liba.1.2.3.so', 'lib/libb.1.2.3.so']))
@@ -168,7 +169,7 @@ test('dependent addon, linux-x64', async (t) => {
     out,
     hosts: ['linux-x64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(result, paths(['lib/liba.1.2.3.so', 'lib/libb.1.2.3.so']))
@@ -191,7 +192,7 @@ test('dependent addon, win32-arm64', async (t) => {
     out,
     hosts: ['win32-arm64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(result, paths(['a-1.2.3.dll', 'b-1.2.3.dll']))
@@ -214,7 +215,7 @@ test('dependent addon, win32-x64', async (t) => {
     out,
     hosts: ['win32-x64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(result, paths(['a-1.2.3.dll', 'b-1.2.3.dll']))

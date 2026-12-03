@@ -13,7 +13,7 @@ test('java addon, android-arm64 + android-x64', async (t) => {
     out,
     hosts: ['android-arm64', 'android-x64']
   })) {
-    result.push(path.relative(out, resource))
+    result.push(path.relative(out, resource.path))
   }
 
   t.alike(

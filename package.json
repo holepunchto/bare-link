@@ -7,14 +7,6 @@
     ".": {
       "types": "./index.d.ts",
       "default": "./index.js"
-    },
-    "./preset": {
-      "types": "./lib/preset.d.ts",
-      "default": "./lib/preset.js"
-    },
-    "./preset/*": {
-      "types": "./lib/preset/*.d.ts",
-      "default": "./lib/preset/*.js"
     }
   },
   "bin": {
@@ -27,6 +19,10 @@
     "lib"
   ],
   "imports": {
+    "#host": {
+      "bare": "./lib/host/bare.js",
+      "node": "./lib/host/node.js"
+    },
     "child_process": {
       "bare": "bare-subprocess",
       "default": "child_process"
@@ -68,7 +64,7 @@
   "dependencies": {
     "bare-fs": "^4.0.0",
     "bare-host-parser": "^1.0.0",
-    "bare-lief": "^0.2.10",
+    "bare-lief": "^0.2.13",
     "bare-module-resolve": "^1.12.0",
     "bare-module-traverse": "^2.7.4",
     "bare-os": "^3.2.0",
